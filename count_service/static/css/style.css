@@ -1,0 +1,369 @@
+/* ===== «Цифра» — тёмный вариант (стиль макета Figma) ===== */
+:root {
+  --bg: #15161b;
+  --nav: #0b1320;
+  --magenta: #c540bd;
+  --magenta-dark: #a52f9f;
+  --cover: #c9f0fb;
+  --text: #ffffff;
+  --muted: #9aa3b2;
+  --yellow: #ffc21a;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-x: hidden; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  line-height: 1.35;
+}
+
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+
+.container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+
+/* ---------- Шапка ---------- */
+.header {
+  background: var(--nav);
+  border-bottom: 1px solid rgba(255,255,255,.35);
+  border-radius: 0 0 22px 22px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.header__inner { display: flex; align-items: center; height: 82px; gap: 16px; }
+
+/* Логотип «Цифра» (нарисован в CSS) */
+.logo { display: flex; flex-direction: column; align-items: center; line-height: 1; gap: 2px; }
+.logo__mark {
+  width: 46px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; font-weight: 900; color: var(--yellow);
+  background:
+    radial-gradient(circle at 20% 25%, #2cc6e0 0 3px, transparent 4px),
+    radial-gradient(circle at 80% 20%, var(--magenta) 0 3px, transparent 4px),
+    radial-gradient(circle at 15% 80%, var(--magenta) 0 3px, transparent 4px),
+    radial-gradient(circle at 85% 75%, #2cc6e0 0 3px, transparent 4px);
+}
+.logo__text { font-size: .72rem; font-weight: 900; letter-spacing: 1.5px; color: #2cc6e0; }
+.logo__text span { color: var(--magenta); }
+
+.nav { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.nav a {
+  padding: 12px 20px;
+  font-weight: 800;
+  font-size: .95rem;
+  text-transform: uppercase;
+  border-radius: 6px;
+}
+.nav a.active { background: var(--magenta); }
+.nav a:not(.active):hover { color: var(--magenta); }
+.avatar { width: 46px; height: 46px; border-radius: 50%; background: #d9d9d9; flex-shrink: 0; margin-left: 6px; }
+
+/* ---------- Поиск ---------- */
+.search { display: flex; gap: 8px; margin: 24px 0 18px; }
+.search input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 16px; /* меньше 16px — iOS сам приближает страницу при фокусе */
+  font-weight: 700;
+  outline: none;
+}
+.search input::placeholder { color: #fff; opacity: .9; }
+.search input:focus { border-color: var(--magenta); }
+.search__btn {
+  width: 40px;
+  background: transparent;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+}
+.search__btn:hover { border-color: var(--magenta); color: var(--magenta); }
+
+h1.page-title { font-size: 2rem; font-weight: 800; margin-bottom: 18px; }
+
+/* ---------- Карточки ленты ---------- */
+.feed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-bottom: 56px; }
+
+.pcard {
+  border: 3px solid var(--magenta);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color .2s, box-shadow .2s;
+}
+@media (hover: hover) {
+  .pcard:hover { border-color: #e070d9; box-shadow: 0 0 0 2px rgba(197, 64, 189, .35); }
+}
+
+.cover {
+  aspect-ratio: 16 / 8.5;
+  background: var(--cover);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8%;
+  overflow: hidden;
+}
+/* Ширина задаётся в %, высота — от ширины через aspect-ratio.
+   Никаких height:100% и vw-шрифтов: так нет циклов расчёта размеров. */
+.box {
+  width: 30%;
+  aspect-ratio: 3 / 4;
+  flex: none;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 4px 10px;
+  overflow: hidden;
+  color: #0b1320;
+  font-size: .72rem;
+  font-weight: 900;
+}
+.box__icon { font-size: 2.2rem; line-height: 1; }
+.box--blue { background: #2f7be8; color: #fff; }
+.box--pink { background: #ff7ab8; color: #0b1320; }
+
+.pcard__price { color: var(--magenta); font-size: .8rem; margin-top: 8px; }
+.pcard__title { font-size: 1.05rem; font-weight: 800; text-transform: uppercase; }
+.pcard__desc { font-size: .9rem; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.tag {
+  background: var(--magenta);
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 3px 18px;
+  min-width: 56px;
+  text-align: center;
+  border: 0;
+}
+
+.more {
+  margin-top: 8px;
+  color: var(--magenta);
+  font-weight: 800;
+  font-size: .85rem;
+  text-transform: uppercase;
+  text-decoration: underline;
+}
+
+.empty { grid-column: 1 / -1; color: var(--muted); padding: 24px 0; display: none; }
+
+/* ---------- Страница товара ---------- */
+.panel {
+  border: 3px solid var(--magenta);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 28px 0 56px;
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 24px;
+  grid-template-areas:
+    "cover prices"
+    "cover tags"
+    "title title"
+    "desc  desc";
+  align-content: start;
+}
+.panel .cover { grid-area: cover; aspect-ratio: 16 / 9; }
+.panel__prices { grid-area: prices; display: flex; flex-direction: column; gap: 12px; }
+.panel .tags { grid-area: tags; align-self: end; margin: 0; }
+.panel__title { grid-area: title; font-size: 2.4rem; font-weight: 800; text-transform: uppercase; line-height: 1.1; }
+.panel__desc { grid-area: desc; }
+.panel__desc h2 { color: var(--magenta); font-size: 1.9rem; font-weight: 900; text-transform: uppercase; margin-bottom: 6px; }
+.panel__desc p { font-size: 1.4rem; max-width: 700px; }
+.panel__desc p + p { margin-top: 10px; font-size: 1.05rem; color: #dcdce2; }
+
+.offer {
+  background: var(--magenta);
+  border-radius: 4px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+.offer__name { flex: 1; font-weight: 800; text-transform: uppercase; font-size: .95rem; }
+.offer__price { font-size: .95rem; white-space: nowrap; text-transform: uppercase; }
+.offer__check {
+  width: 38px; height: 38px;
+  border-radius: 6px;
+  background: #d9d9d9;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: transparent;
+  font-weight: 900;
+  font-size: 1.3rem;
+}
+.offer.is-selected { outline: 3px solid #fff; }
+.offer.is-selected .offer__check { background: #fff; color: var(--magenta); }
+
+.buy-btn {
+  margin-top: 4px;
+  background: #fff;
+  color: var(--bg);
+  border: 0;
+  border-radius: 6px;
+  padding: 14px;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.buy-btn:hover { background: var(--yellow); }
+
+/* ---------- Планшет ---------- */
+@media (max-width: 1024px) {
+  .feed { grid-template-columns: repeat(2, 1fr); }
+  .panel__title { font-size: 1.9rem; }
+  .panel__desc p { font-size: 1.15rem; }
+}
+
+/* ---------- Мобильная версия ---------- */
+@media (max-width: 720px) {
+  .header { border-radius: 0 0 16px 16px; }
+  .header__inner { height: 62px; gap: 8px; }
+  .logo__mark { width: 36px; height: 32px; font-size: 1.5rem; }
+  .logo__text { font-size: .55rem; }
+  .nav { gap: 6px; }
+  .nav a { padding: 7px 10px; font-size: .62rem; }
+  .nav a.hide-mobile { display: none; }
+  .box { padding: 8px 2px 6px; font-size: .55rem; }
+  .box__icon { font-size: 1.5rem; }
+  .avatar { width: 24px; height: 24px; margin-left: 2px; }
+
+  .search { margin: 16px 0 12px; }
+  .search__btn.hide-mobile { display: none; }
+  h1.page-title { font-size: 1.5rem; }
+
+  .feed { grid-template-columns: 1fr; gap: 16px; }
+
+  .panel {
+    padding: 14px;
+    gap: 14px;
+    margin-top: 16px;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "title"
+      "cover"
+      "prices"
+      "desc"
+      "tags";
+  }
+  .panel__title { font-size: 1.5rem; }
+  .panel__desc h2 { font-size: 1rem; }
+  .panel__desc p { font-size: .9rem; }
+  .panel__desc p + p { font-size: .85rem; }
+  .offer { padding: 10px 12px; }
+  .offer__name { font-size: .78rem; }
+  .offer__price { font-size: .8rem; }
+  .offer__check { width: 26px; height: 26px; }
+}
+
+/* ===== Лендинг «Цифра» (landing.html) ===== */
+.landing-body { background: #000; position: relative; }
+
+/* Фон из пикселей (генерируется в script.js) */
+.pixels { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.pixels i { position: absolute; display: block; background: #8b5cf6; opacity: .85; }
+.pixels i.o { background: transparent; border: 1px solid #8b5cf6; }
+
+.header--plain { background: #0b1520; border-bottom: 0; border-radius: 0 0 22px 22px; }
+.nav--plain a { padding: 8px 10px; font-size: .8rem; }
+.nav--plain a:hover { color: var(--magenta); }
+.landing-body .header, .landing { position: relative; z-index: 2; }
+.header--plain { position: sticky; }
+
+.landing { display: grid; gap: 14px; padding-top: 22px; padding-bottom: 48px; max-width: 1000px; }
+
+.glass {
+  background: #16171c;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 24px;
+  padding: 26px 32px;
+}
+
+/* Логотип-плитка */
+.logo-tile {
+  width: 150px; height: 150px;
+  border-radius: 38px;
+  background: #0b1520;
+  border: 1px solid rgba(255,255,255,.55);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px;
+  flex-shrink: 0;
+  background-image:
+    radial-gradient(circle at 18% 22%, #2cc6e0 0 5px, transparent 6px),
+    radial-gradient(circle at 82% 18%, var(--magenta) 0 5px, transparent 6px),
+    radial-gradient(circle at 14% 78%, var(--magenta) 0 5px, transparent 6px),
+    radial-gradient(circle at 86% 74%, #2cc6e0 0 5px, transparent 6px);
+}
+.logo-tile__one { font-size: 5.4rem; line-height: .9; font-weight: 900; color: var(--yellow); }
+.logo-tile__text { font-weight: 900; letter-spacing: 3px; color: #2cc6e0; font-size: 1.15rem; }
+.logo-tile__text span { color: var(--magenta); }
+.logo-tile--small { width: 130px; height: 130px; border-radius: 34px; margin-top: auto; align-self: center; }
+.logo-tile--small .logo-tile__one { font-size: 4.6rem; }
+
+/* Заставка */
+.hero { min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+.hero__date { color: var(--muted); font-size: .75rem; }
+.hero__body { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.hero__title { font-size: 4rem; font-weight: 800; line-height: 1.05; }
+.hero__sub { color: #cfd3dc; font-size: 1.3rem; margin-top: 8px; max-width: 480px; }
+.hero__hash { color: #7fb3d9; font-size: .8rem; }
+
+/* Проблемы / Решение */
+.ps { display: grid; grid-template-columns: 1fr 1fr; padding: 0; overflow: hidden; }
+.ps__col { padding: 28px 32px; display: flex; flex-direction: column; }
+.ps__col--solution { border-left: 1px dashed rgba(255,255,255,.35); }
+.ps h2 { font-size: 1.9rem; font-weight: 800; margin-bottom: 16px; }
+.ps ul { padding-left: 18px; display: grid; gap: 12px; font-size: .95rem; color: #e6e8ee; }
+
+/* Дата открытия */
+.opening { text-align: center; padding: 20px 24px; }
+.opening h2 { font-size: 1.9rem; font-weight: 800; }
+.opening p { font-size: 1.5rem; font-weight: 300; margin-top: 2px; }
+
+@media (max-width: 720px) {
+  .landing { gap: 10px; padding-top: 14px; }
+  .glass { border-radius: 18px; padding: 18px; }
+  .hero { min-height: 0; }
+  .hero__title { font-size: 2.1rem; }
+  .hero__sub { font-size: .95rem; }
+  .logo-tile { width: 92px; height: 92px; border-radius: 24px; }
+  .logo-tile__one { font-size: 3.3rem; }
+  .logo-tile__text { font-size: .7rem; letter-spacing: 2px; }
+  .logo-tile--small { width: 84px; height: 84px; margin-top: 16px; }
+  .logo-tile--small .logo-tile__one { font-size: 3rem; }
+  .ps__col { padding: 18px; }
+  .ps h2 { font-size: 1.25rem; margin-bottom: 10px; }
+  .ps ul { font-size: .78rem; gap: 8px; }
+  .opening h2 { font-size: 1.3rem; }
+  .opening p { font-size: 1.1rem; }
+}
+@media (max-width: 480px) {
+  .ps { grid-template-columns: 1fr; }
+  .ps__col--solution { border-left: 0; border-top: 1px dashed rgba(255,255,255,.35); }
+}

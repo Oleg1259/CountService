@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Видеоредактор: Про — Цифра</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__inner">
+    <a href="index.html" class="logo" aria-label="Цифра">
+      <span class="logo__mark">1</span>
+      <span class="logo__text">ЦИ<span>ФР</span>А</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="active">Главная</a>
+      <a href="#" class="hide-mobile">Мой каталог</a>
+      <a href="#">Обратная связь</a>
+      <span class="avatar" role="img" aria-label="Профиль"></span>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <form class="search" action="index.html">
+    <input type="search" placeholder="Поиск...." aria-label="Поиск">
+    <button class="search__btn" type="submit" aria-label="Найти">&#128269;</button>
+    <button class="search__btn hide-mobile" type="button" aria-label="Фильтры">&#9776;</button>
+  </form>
+
+  <section class="panel">
+    <div class="cover">
+      <div class="box"><span class="box__icon">🔄</span>КОНВЕРТЕР</div>
+      <div class="box box--blue"><span class="box__icon">🎬</span>ВИДЕО</div>
+    </div>
+
+    <div class="panel__prices" id="offers">
+      <div class="offer is-selected" data-name="Видеоредактор: Стандарт на год" tabindex="0" role="checkbox" aria-checked="true">
+        <span class="offer__name">Видеоредактор: Стандарт на год</span>
+        <span class="offer__price">1500 руб</span>
+        <span class="offer__check">✓</span>
+      </div>
+      <div class="offer" data-name="Видеоредактор: Демо" tabindex="0" role="checkbox" aria-checked="false">
+        <span class="offer__name">Видеоредактор: Демо</span>
+        <span class="offer__price">Бесплатно</span>
+        <span class="offer__check">✓</span>
+      </div>
+      <button class="buy-btn" id="buy-btn" type="button">Оформить заказ</button>
+    </div>
+
+    <div class="tags"><span class="tag">ПО</span><span class="tag">Видеомонтаж</span><span class="tag">Видео</span></div>
+
+    <h1 class="panel__title">Видеоредактор: Про</h1>
+
+    <div class="panel__desc">
+      <h2>Описание</h2>
+      <p>Программа для обработки и монтажа видео</p>
+      <p>Нарезка и склейка роликов, титры, фильтры и экспорт в популярные форматы. Подходит для обучающих и презентационных видео.</p>
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
