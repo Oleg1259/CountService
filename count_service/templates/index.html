@@ -2,96 +2,112 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Цифра — лента рекомендаций</title>
-  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Цифра — лента рекомендаций</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
 
 <header class="header">
-  <div class="container header__inner">
-    <a href="index.html" class="logo" aria-label="Цифра">
-      <span class="logo__mark">1</span>
-      <span class="logo__text">ЦИ<span>ФР</span>А</span>
-    </a>
-    <nav class="nav">
-      <a href="index.html" class="active">Главная</a>
-      <a href="#" class="hide-mobile">Мой каталог</a>
-      <a href="#">Обратная связь</a>
-      <span class="avatar" role="img" aria-label="Профиль"></span>
-    </nav>
-  </div>
+    <div class="container header__inner">
+        <a href="{% url 'home' %}" class="logo" aria-label="Цифра">
+            <span class="logo__mark">1</span>
+            <span class="logo__text">ЦИ<span>ФР</span>А</span>
+        </a>
+
+        <nav class="nav">
+            <a href="{% url 'home' %}" class="active">Главная</a>
+            <a href="#" class="hide-mobile">Мой каталог</a>
+            <a href="#">Обратная связь</a>
+            <span class="avatar" role="img" aria-label="Профиль"></span>
+        </nav>
+    </div>
 </header>
 
 <main class="container">
-  <form class="search" id="search-form">
-    <input type="search" id="search-input" placeholder="Поиск...." aria-label="Поиск">
-    <button class="search__btn" type="submit" aria-label="Найти">&#128269;</button>
-    <button class="search__btn hide-mobile" type="button" aria-label="Фильтры">&#9776;</button>
-  </form>
+    <form class="search" id="search-form" method="get" action="{% url 'home' %}">
+        <input
+            type="search"
+            id="search-input"
+            name="q"
+            value="{{ query|default:'' }}"
+            placeholder="Поиск..."
+            aria-label="Поиск"
+        >
+        <button class="search__btn" type="submit" aria-label="Найти">&#128269;</button>
+        <button class="search__btn hide-mobile" type="button" aria-label="Фильтры">&#9776;</button>
+    </form>
 
-  <h1 class="page-title">Лента рекомендаций</h1>
+    <h1 class="page-title">Лента рекомендаций</h1>
 
-  <div class="feed" id="feed">
-    <article class="pcard">
-      <div class="cover"><div class="box"><span class="box__icon">🔄</span>КОНВЕРТЕР</div><div class="box box--blue"><span class="box__icon">🎬</span>ВИДЕО</div></div>
-      <span class="pcard__price">от 1 500 руб.</span>
-      <h2 class="pcard__title">Видеоредактор: Про</h2>
-      <p class="pcard__desc">Программа для обработки и монтажа видео</p>
-      <div class="tags"><span class="tag">ПО</span><span class="tag">Видеомонтаж</span><span class="tag">Видео</span></div>
-      <a href="product.html" class="more">Подробнее &gt;</a>
-    </article>
+    <div class="feed" id="feed">
+        {% for item in recommendations %}
+            <article
+                class="pcard"
+                data-url="{% url 'product_detail' item.product.id %}"
+                style="cursor: pointer;"
+            >
+                <div class="cover">
+                    {% if item.product.Img_url %}
+                        <img
+                            src="{{ item.product.Img_url }}"
+                            alt="{{ item.product.name }}"
+                            class="cover__img"
+                            style="width: 100%; height: 100%; object-fit: cover;"
+                        >
+                    {% else %}
+                        <div class="box">
+                            <span class="box__icon">📦</span>ПРОЕКТ
+                        </div>
+                        <div class="box box--blue">
+                            <span class="box__icon">🌱</span>
+                            {% if item.category %}
+                                {{ item.category.name|upper }}
+                            {% else %}
+                                АПК
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
 
-    <article class="pcard">
-      <div class="cover"><div class="box"><span class="box__icon">🌾</span>УРОЖАЙ</div><div class="box box--pink"><span class="box__icon">📊</span>ДАННЫЕ</div></div>
-      <span class="pcard__price">от 2 490 руб.</span>
-      <h2 class="pcard__title">АгроАналитика</h2>
-      <p class="pcard__desc">Прогноз урожайности по полям и культурам</p>
-      <div class="tags"><span class="tag">ПО</span><span class="tag">Анализ данных</span><span class="tag">Python</span></div>
-      <a href="product.html" class="more">Подробнее &gt;</a>
-    </article>
+                <span class="pcard__price">
+                    {% if item.min_price > 0 %}
+                        от {{ item.min_price|floatformat:0 }} руб.
+                    {% else %}
+                        Бесплатно
+                    {% endif %}
+                </span>
 
-    <article class="pcard">
-      <div class="cover"><div class="box"><span class="box__icon">🤖</span>ИИ</div><div class="box box--blue"><span class="box__icon">🌱</span>РАСТЕНИЯ</div></div>
-      <span class="pcard__price">от 4 900 руб.</span>
-      <h2 class="pcard__title">PlantScan</h2>
-      <p class="pcard__desc">Распознавание болезней растений по фото</p>
-      <div class="tags"><span class="tag">Веб-сервис</span><span class="tag">Машинное обучение</span></div>
-      <a href="product.html" class="more">Подробнее &gt;</a>
-    </article>
+                <h2 class="pcard__title">{{ item.product.name }}</h2>
+                <p class="pcard__desc">{{ item.product.description|truncatewords:15 }}</p>
 
-    <article class="pcard">
-      <div class="cover"><div class="box"><span class="box__icon">🛰️</span>КАРТЫ</div><div class="box box--pink"><span class="box__icon">🗺️</span>NDVI</div></div>
-      <span class="pcard__price">от 3 200 руб.</span>
-      <h2 class="pcard__title">FieldMap</h2>
-      <p class="pcard__desc">Карты севооборота и спутниковые индексы</p>
-      <div class="tags"><span class="tag">ПО</span><span class="tag">GIS</span><span class="tag">Анализ данных</span></div>
-      <a href="product.html" class="more">Подробнее &gt;</a>
-    </article>
+                <div class="tags">
+                    {% if item.category %}
+                        <span class="tag">{{ item.category.name }}</span>
+                    {% endif %}
 
-    <article class="pcard">
-      <div class="cover"><div class="box"><span class="box__icon">📡</span>ДАТЧИКИ</div><div class="box box--blue"><span class="box__icon">🌡️</span>ТЕПЛИЦА</div></div>
-      <span class="pcard__price">от 7 800 руб.</span>
-      <h2 class="pcard__title">СмартФерма</h2>
-      <p class="pcard__desc">Мониторинг датчиков теплиц в реальном времени</p>
-      <div class="tags"><span class="tag">Информационная система</span><span class="tag">IoT</span></div>
-      <a href="product.html" class="more">Подробнее &gt;</a>
-    </article>
+                    {% for tag in item.tags %}
+                        <span class="tag">{{ tag.name }}</span>
+                    {% endfor %}
+                </div>
 
-    <article class="pcard">
-      <div class="cover"><div class="box"><span class="box__icon">🐍</span>PYTHON</div><div class="box box--pink"><span class="box__icon">🧰</span>БИБЛИОТЕКА</div></div>
-      <span class="pcard__price">Бесплатно</span>
-      <h2 class="pcard__title">AgroPy</h2>
-      <p class="pcard__desc">Библиотека для обработки данных полей</p>
-      <div class="tags"><span class="tag">Библиотека</span><span class="tag">Python</span></div>
-      <a href="product.html" class="more">Подробнее &gt;</a>
-    </article>
+                <a href="{% url 'product_detail' item.product.id %}" class="more">
+                    Подробнее &gt;
+                </a>
+            </article>
+        {% endfor %}
 
-    <p class="empty" id="empty">Ничего не найдено. Попробуйте изменить запрос.</p>
-  </div>
+        <p
+            class="empty"
+            id="empty"
+            style="{% if recommendations %}display: none;{% else %}display: block;{% endif %}"
+        >
+            Ничего не найдено. Попробуйте изменить запрос.
+        </p>
+    </div>
 </main>
 
-<script src="script.js"></script>
+<script src="{% static 'js/script.js' %}"></script>
 </body>
 </html>

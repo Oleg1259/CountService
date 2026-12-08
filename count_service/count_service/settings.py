@@ -37,6 +37,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    'core_app',
 ]
 
 # URL-адрес для доступа к статике в браузере
@@ -82,8 +84,17 @@ WSGI_APPLICATION = 'count_service.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'f0595851_for_development',       # Имя вашей базы данных в MySQL
+        'USER': 'f0595851_for_development',          # Имя пользователя (например, root)
+        'PASSWORD': 'FuPaeJQl',        # Пароль от MySQL
+        'HOST': '141.8.192.192',                # Хост (обычно localhost или IP сервера)
+        'PORT': '3306',                     # Стандартный порт MySQL
+        'OPTIONS': {
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+            'charset': 'utf8mb4', 
+            'connect_timeout': 5,          # Поддержка эмодзи и любых спецсимволов
+        },
     }
 }
 
@@ -133,3 +144,34 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# =====================================
+# REDIS
+# =====================================
+
+REDIS_URL = 'redis://127.0.0.1:6379/0'
+
+ML_REDIS_URL = 'redis://127.0.0.1:6379/2'
+
+
+# =====================================
+# CELERY
+# =====================================
+
+CELERY_BROKER_URL = REDIS_URL
+
+CELERY_RESULT_BACKEND = 'redis://127.0.0.1:6379/1'
+
+CELERY_ACCEPT_CONTENT = ['json']
+
+CELERY_TASK_SERIALIZER = 'json'
+
+CELERY_RESULT_SERIALIZER = 'json'
+
+CELERY_TIMEZONE = TIME_ZONE
+
+CELERY_ENABLE_UTC = True
+
+CELERY_TASK_TRACK_STARTED = True
+
+CELERY_TASK_IGNORE_RESULT = True

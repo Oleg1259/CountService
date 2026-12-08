@@ -1,8 +1,11 @@
 #!/usr/bin/env python
+from django.db.backends.mysql.base import DatabaseWrapper
 """Django's command-line utility for administrative tasks."""
 import os
 import sys
 
+# Отключаем проверку минимальной версии MySQL
+DatabaseWrapper.check_database_version_supported = lambda self: None
 
 def main():
     """Run administrative tasks."""
