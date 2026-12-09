@@ -1,32 +1,85 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
     <title>Цифра — лента рекомендаций</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
 </head>
+
 <body>
 
 <header class="header">
+
     <div class="container header__inner">
-        <a href="{% url 'home' %}" class="logo" aria-label="Цифра">
+
+        <a
+            href="{% url 'home' %}"
+            class="logo"
+            aria-label="Цифра"
+        >
             <span class="logo__mark">1</span>
-            <span class="logo__text">ЦИ<span>ФР</span>А</span>
+
+            <span class="logo__text">
+                ЦИ<span>ФР</span>А
+            </span>
         </a>
 
         <nav class="nav">
-            <a href="{% url 'home' %}" class="active">Главная</a>
-            <a href="#" class="hide-mobile">Мой каталог</a>
-            <a href="#">Обратная связь</a>
-            <span class="avatar" role="img" aria-label="Профиль"></span>
+
+            <a
+                href="{% url 'home' %}"
+                class="active"
+            >
+                Главная
+            </a>
+
+            <a
+                href="#"
+                class="hide-mobile"
+            >
+                Мой каталог
+            </a>
+
+            <a href="#">
+                Обратная связь
+            </a>
+
+            <span
+                class="avatar"
+                role="img"
+                aria-label="Профиль"
+            ></span>
+
         </nav>
+
     </div>
+
 </header>
 
+
 <main class="container">
-    <form class="search" id="search-form" method="get" action="{% url 'home' %}">
+
+    <!-- Поиск -->
+    <form
+        class="search"
+        id="search-form"
+        method="get"
+        action="{% url 'home' %}"
+    >
+
         <input
             type="search"
             id="search-input"
@@ -35,79 +88,88 @@
             placeholder="Поиск..."
             aria-label="Поиск"
         >
-        <button class="search__btn" type="submit" aria-label="Найти">&#128269;</button>
-        <button class="search__btn hide-mobile" type="button" aria-label="Фильтры">&#9776;</button>
+
+        <button
+            class="search__btn"
+            type="submit"
+            aria-label="Найти"
+        >
+            &#128269;
+        </button>
+
+        <button
+            class="search__btn hide-mobile"
+            type="button"
+            aria-label="Фильтры"
+        >
+            &#9776;
+        </button>
+
     </form>
 
-    <h1 class="page-title">Лента рекомендаций</h1>
 
-    <div class="feed" id="feed">
+    <h1 class="page-title">
+        Лента рекомендаций
+    </h1>
+
+
+    <!-- Контейнер рекомендательной ленты -->
+    <div
+        class="feed"
+        id="feed"
+        data-feed-token="{{ feed_token }}"
+        data-more-url="{% url 'feed_more' %}"
+        data-next-offset="{{ next_offset }}"
+        data-has-more="{{ has_more|yesno:'true,false' }}"
+    >
+
+        <!-- Первая десятка -->
         {% for item in recommendations %}
-            <article
-                class="pcard"
-                data-url="{% url 'product_detail' item.product.id %}"
-                style="cursor: pointer;"
-            >
-                <div class="cover">
-                    {% if item.product.Img_url %}
-                        <img
-                            src="{{ item.product.Img_url }}"
-                            alt="{{ item.product.name }}"
-                            class="cover__img"
-                            style="width: 100%; height: 100%; object-fit: cover;"
-                        >
-                    {% else %}
-                        <div class="box">
-                            <span class="box__icon">📦</span>ПРОЕКТ
-                        </div>
-                        <div class="box box--blue">
-                            <span class="box__icon">🌱</span>
-                            {% if item.category %}
-                                {{ item.category.name|upper }}
-                            {% else %}
-                                АПК
-                            {% endif %}
-                        </div>
-                    {% endif %}
-                </div>
 
-                <span class="pcard__price">
-                    {% if item.min_price > 0 %}
-                        от {{ item.min_price|floatformat:0 }} руб.
-                    {% else %}
-                        Бесплатно
-                    {% endif %}
-                </span>
+            {% include 'partials/product_card.html' with item=item %}
 
-                <h2 class="pcard__title">{{ item.product.name }}</h2>
-                <p class="pcard__desc">{{ item.product.description|truncatewords:15 }}</p>
-
-                <div class="tags">
-                    {% if item.category %}
-                        <span class="tag">{{ item.category.name }}</span>
-                    {% endif %}
-
-                    {% for tag in item.tags %}
-                        <span class="tag">{{ tag.name }}</span>
-                    {% endfor %}
-                </div>
-
-                <a href="{% url 'product_detail' item.product.id %}" class="more">
-                    Подробнее &gt;
-                </a>
-            </article>
         {% endfor %}
 
+
+        <!-- Сообщение при отсутствии проектов -->
         <p
             class="empty"
             id="empty"
-            style="{% if recommendations %}display: none;{% else %}display: block;{% endif %}"
+            {% if recommendations %}
+                style="display:none"
+            {% else %}
+                style="display:block"
+            {% endif %}
         >
-            Ничего не найдено. Попробуйте изменить запрос.
+            Ничего не найдено.
+            Попробуйте изменить запрос.
         </p>
+
     </div>
+
+
+    <!-- Индикатор загрузки -->
+    <div
+        id="feed-loader"
+        class="feed-loader"
+        aria-live="polite"
+        hidden
+    >
+        Загружаем следующие проекты...
+    </div>
+
+
+    <!-- Точка наблюдения для IntersectionObserver -->
+    <div
+        id="feed-sentinel"
+        aria-hidden="true"
+    ></div>
+
 </main>
 
+
 <script src="{% static 'js/script.js' %}"></script>
+
 </body>
 </html>
+

@@ -1,0 +1,117 @@
+
+<article
+    class="pcard"
+    data-url="{% url 'product_detail' item.product.id %}"
+    style="cursor: pointer;"
+>
+
+    <div class="cover">
+
+        {% if item.product.Img_url %}
+
+            <img
+                src="{{ item.product.Img_url }}"
+                alt="{{ item.product.name }}"
+                class="cover__img"
+                style="
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                "
+            >
+
+        {% else %}
+
+            <div class="box">
+
+                <span class="box__icon">
+                    📦
+                </span>
+
+                ПРОЕКТ
+
+            </div>
+
+            <div class="box box--blue">
+
+                <span class="box__icon">
+                    🌱
+                </span>
+
+                {% if item.category %}
+
+                    {{ item.category.name|upper }}
+
+                {% else %}
+
+                    АПК
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Цена -->
+    <span class="pcard__price">
+
+        {% if item.min_price > 0 %}
+
+            от {{ item.min_price|floatformat:0 }} руб.
+
+        {% else %}
+
+            Бесплатно
+
+        {% endif %}
+
+    </span>
+
+
+    <!-- Название -->
+    <h2 class="pcard__title">
+        {{ item.product.name }}
+    </h2>
+
+
+    <!-- Описание -->
+    <p class="pcard__desc">
+        {{ item.product.description|truncatewords:15 }}
+    </p>
+
+
+    <!-- Теги -->
+    <div class="tags">
+
+        {% if item.category %}
+
+            <span class="tag">
+                {{ item.category.name }}
+            </span>
+
+        {% endif %}
+
+
+        {% for tag in item.tags %}
+
+            <span class="tag">
+                {{ tag.name }}
+            </span>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- Ссылка на проект -->
+    <a
+        href="{% url 'product_detail' item.product.id %}"
+        class="more"
+    >
+        Подробнее &gt;
+    </a>
+
+</article>

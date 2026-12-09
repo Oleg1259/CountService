@@ -1,3 +1,4 @@
+
 import logging
 
 import redis
@@ -52,7 +53,7 @@ def save_training_result(
     path: str = ''
 ):
     """
-    Записывает результат обучения.
+    Записывает результат долгосрочного обучения.
     Дата автоматически проставляется ClickHouse.
     """
 
@@ -75,7 +76,7 @@ def train_if_needed(
     user_id: int
 ) -> dict:
     """
-    Проверяет дату последнего успешного обучения
+    Проверяет дату последнего обучения
     и при необходимости обучает модель пользователя.
     """
 
@@ -83,7 +84,7 @@ def train_if_needed(
 
     user_path = f'ml_models/ML_{user_id}/'
 
-    # 1. Проверяем дату последнего обучения пользователя.
+    # 1. Проверяем дату последнего обучения.
     last_training_date = (
         get_last_successful_training_date(user_id)
     )
@@ -99,7 +100,7 @@ def train_if_needed(
             'user_id': user_id
         }
 
-    # 2. Создаём отдельную блокировку для пользователя.
+    # 2. Создаём блокировку для пользователя.
     lock = redis_client.lock(
         f'ml_training_lock:{user_id}:{today}',
         timeout=3600,
@@ -118,7 +119,7 @@ def train_if_needed(
         }
 
     try:
-        # 3. Повторно проверяем дату после получения блокировки.
+        # 3. Повторно проверяем дату после блокировки.
         last_training_date = (
             get_last_successful_training_date(user_id)
         )
@@ -129,16 +130,18 @@ def train_if_needed(
                 'user_id': user_id
             }
 
-        # 4. Обучаем модель конкретного пользователя.
+        # 4. Запускаем долгосрочное обучение.
         result = train_recommendation_model(
             user_id=user_id
         )
 
         status = result['status']
-        #path = result.get('path', '')
+
+        # Даже если результат no_data,
+        # сохраняем папку пользователя.
         path = result.get('path') or user_path
 
-        # 5. Сохраняем результат.
+        # 5. Записываем результат в ClickHouse.
         save_training_result(
             status=status,
             path=path
